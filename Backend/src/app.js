@@ -3,17 +3,22 @@ const cookieParser = require("cookie-parser")
 const cors = require("cors")
 
 const app = express()
+const frontendUrl = process.env.FRONTEND_URL || "https://stately-longma-120a47.netlify.app"
 const allowedOrigins = [
     "http://localhost:5173",
-    "https://celebrated-blancmange-f7432b.netlify.app",
-    process.env.FRONTEND_URL
+    frontendUrl
 ].filter(Boolean)
+
+const frontendHost = new URL(frontendUrl).hostname
+const netlifyPreviewPattern = frontendHost.endsWith(".netlify.app")
+    ? new RegExp(`^https://[a-z0-9-]+--${frontendHost.replaceAll(".", "\\.")}$`)
+    : null
 
 app.use(express.json())
 app.use(cookieParser())
 app.use(cors({
     origin(origin, callback) {
-        if (!origin || allowedOrigins.includes(origin)) {
+        if (!origin || allowedOrigins.includes(origin) || netlifyPreviewPattern?.test(origin)) {
             return callback(null, true)
         }
 
