@@ -21,8 +21,6 @@ export const useInterview = () => {
             const response = await generateInterviewReport({ jobDescription, selfDescription, resumeFile })
             setReport(response.interviewReport)
             return response.interviewReport
-        } catch (error) {
-            return null
         } finally {
             setLoading(false)
         }

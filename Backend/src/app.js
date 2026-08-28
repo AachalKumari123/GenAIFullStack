@@ -39,8 +39,10 @@ app.use("/api/interview", interviewRouter)
 app.use((err, req, res, next) => {
     console.error(err)
 
-    const statusCode = err.statusCode || (err.code === "LIMIT_FILE_SIZE" ? 400 : 500)
-    const message = statusCode === 500 ? "Unable to generate the interview report. Check the backend terminal for details." : err.message
+    const statusCode = err.statusCode || err.status || (err.code === "LIMIT_FILE_SIZE" ? 400 : 500)
+    const message = statusCode === 500
+        ? "Unable to complete this request. Check the Render backend logs for the detailed error."
+        : err.message
 
     res.status(statusCode).json({ message })
 })

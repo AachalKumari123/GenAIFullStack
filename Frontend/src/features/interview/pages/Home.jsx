@@ -14,14 +14,14 @@ const Home = () => {
 
     const handleGenerateReport = async () => {
         const resumeFile = resumeInputRef.current.files[ 0 ]
-        const data = await generateReport({ jobDescription, selfDescription, resumeFile })
+        try {
+            const data = await generateReport({ jobDescription, selfDescription, resumeFile })
 
-        if (!data) {
-            alert("Could not generate the interview strategy. Ensure your job description and profile are provided, then check the backend terminal for details.")
-            return
+            navigate(`/interview/${data._id}`)
+        } catch (error) {
+            const message = error.response?.data?.message || error.message || "Could not generate the interview strategy."
+            alert(message)
         }
-
-        navigate(`/interview/${data._id}`)
     }
 
     if (loading) {
