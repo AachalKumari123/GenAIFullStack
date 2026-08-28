@@ -75,7 +75,7 @@ async function generatePdfFromHtml(htmlContent) {
             userDataDir: process.env.PUPPETEER_USER_DATA_DIR || path.join(process.cwd(), ".puppeteer-profile")
         })
     } catch (cause) {
-        const error = new Error("PDF generator could not start Chrome. Verify PUPPETEER_EXECUTABLE_PATH in Backend/.env.")
+        const error = new Error("PDF generator could not start Chrome. Ensure Puppeteer's Chrome browser is installed during deployment.")
         error.statusCode = 503
         error.cause = cause
         throw error
